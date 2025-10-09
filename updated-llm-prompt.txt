@@ -1,0 +1,75 @@
+Create a complete Spring Boot application with JWT authentication that demonstrates the following requirements:
+
+## Core Requirements:
+1. **Spring Security Configuration**: Create a configuration class that extends WebSecurityConfigurerAdapter with the following features:
+   - Disable CSRF protection
+   - Configure stateless session management (SessionCreationPolicy.STATELESS)
+   - Define URL patterns for public and protected endpoints
+   - Integrate custom JWT authentication filter
+
+2. **JWT Authentication Filter**: Implement a custom OncePerRequestFilter that:
+   - Parses the "Authorization: Bearer <token>" header from HTTP requests
+   - Validates JWT token signature and claims using the jjwt library
+   - Sets up SecurityContextHolder with UsernamePasswordAuthenticationToken when token is valid
+   - Handles token extraction errors gracefully
+
+3. **JWT Utility Class**: Create a utility class for JWT operations including:
+   - Token generation with configurable expiration
+   - Token validation (signature, expiration, claims)
+   - Username extraction from tokens
+   - Secure key management using HMAC-SHA256
+
+4. **REST Endpoints**: Implement the following API endpoints:
+   - POST /api/auth/login - Authentication endpoint that returns JWT token
+   - GET /api/auth/validate - Token validation endpoint
+   - GET /api/public/hello - Public endpoint (no authentication required)
+   - GET /api/protected/hello - Protected endpoint (JWT required)
+   - GET /api/protected/user-info - User information endpoint
+   - GET /api/protected/admin - Admin endpoint
+
+## Technical Specifications:
+- Use Spring Boot 2.7.x with Java 11
+- Include jjwt library (io.jsonwebtoken) version 0.11.5 for JWT handling
+- Configure in-memory user authentication with test users
+- Use BCrypt password encoding
+- Include proper error handling and validation
+- Add comprehensive logging configuration
+- Provide application.properties with JWT configuration
+
+## Project Structure:
+- Maven-based project with proper dependency management
+- Single-file architecture with all components in main application class
+- Complete runnable application with main class
+- Include test requests and comprehensive test suite
+- Validation script for automated testing and deployment
+
+## Additional Features:
+- Configurable JWT secret key and expiration time
+- Proper exception handling for authentication failures
+- Clean separation of concerns between components
+- Production-ready logging configuration
+- Complete test suite with curl commands
+
+## Deliverables:
+1. Complete Maven project structure with pom.xml
+2. Single main application file containing all JWT components (JwtUtil, JwtAuthenticationFilter, SecurityConfig, Controllers, DTOs)
+3. Application configuration files (application.properties with JWT settings)
+4. Comprehensive README with setup and usage instructions
+5. Test requests file with curl commands for all endpoints
+6. Comprehensive test suite with both integration and unit tests
+7. Automated validation script (run_and_validate.sh) for testing and deployment
+8. Documentation explaining the JWT authentication flow
+
+The solution should be immediately runnable with `mvn spring-boot:run` and testable using the provided curl commands. Include both user and admin test accounts with credentials clearly documented. The project includes automated validation capabilities for CI/CD integration.
+
+## Test Users:
+- Username: `user`, Password: `password` (USER role)
+- Username: `admin`, Password: `admin` (ADMIN role)
+
+## Validation Features:
+- Automated project structure validation
+- Maven compilation and dependency resolution
+- Comprehensive test execution (40+ test methods)
+- JWT feature validation
+- Integration testing with live application endpoints
+- Detailed validation reporting
